@@ -89,7 +89,7 @@ def color_icons(base, dark_src):
     done = {}
     for cat in COLOR_CATS:
         dst = materialize(base, f"48x48/{cat}")
-        convert = gruvbox.folder if cat == "places" else gruvbox.recolor
+        convert = {"places": gruvbox.folder, "mimetypes": gruvbox.page}.get(cat, gruvbox.recolor)
         done[cat] = dark_src.copy(f"{cat}/scalable", dst, convert)
 
     apps = os.path.join(base, "48x48", "apps")

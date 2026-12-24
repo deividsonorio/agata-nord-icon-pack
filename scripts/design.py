@@ -113,15 +113,15 @@ def mimetype(path):
     for c in ("#2E3440", "#ECEFF4", "#E5E9F0"):
         glyph = glyph.replace(c, ink)
     body = (
-        '<path fill="#2E3440" opacity=".22" d="M8 9a4 4 0 0 1 4-4h18l10 10v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/>'
-        f'<path fill="{paper}" d="M8 8a4 4 0 0 1 4-4h18l10 10v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/>'
+        '<path fill="#2E3440" opacity=".22" d="M8 17C8 8 10 5 19 5h11l10 10v20c0 9-3 10-12 10h-8c-9 0-12-1-12-10z"/>'
+        f'<path fill="{paper}" d="M8 16C8 7 10 4 19 4h11l10 10v20c0 9-3 10-12 10h-8c-9 0-12-1-12-10z"/>'
         '<path fill="#2E3440" opacity=".18" d="M30 5v7a3 3 0 0 0 3 3h7z"/>'
         f'<path fill="{"#AEB7C8" if light else "#ECEFF4"}" opacity="{1 if light else .55}" d="M30 4v7a3 3 0 0 0 3 3h7z"/>'
         f'<g fill="{ink}">{glyph}</g>'
     )
     if light:
-        body += ('<path fill="none" stroke="#4C566A" stroke-opacity=".35" d="M8.5 8A3.5 3.5 0 0 1 12 4.5h17.8'
-                 'l9.7 9.7V40a3.5 3.5 0 0 1-3.5 3.5H12A3.5 3.5 0 0 1 8.5 40z"/>')
+        body += ('<path fill="none" stroke="#4C566A" stroke-opacity=".35" d="M8.5 16C8.5 7.5 10.5 4.5 19 4.5h10.8'
+                 'l9.7 9.7V34c0 8.5-2.5 9.5-11.5 9.5h-8c-9 0-11.5-1-11.5-9.5z"/>')
     return doc(body, recolor(defs))
 
 
