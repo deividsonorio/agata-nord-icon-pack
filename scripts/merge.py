@@ -14,6 +14,17 @@ MONO_CATS = ("actions", "animations", "emblems", "emotes", "panel", "status")
 ALL_CATS = COLOR_CATS + MONO_CATS
 NEMO = ("nemo", "system-file-manager", "org.nemo.Nemo")
 
+# Linux Mint apps that neither source theme has yet: reuse an equivalent icon
+MINT_APPS = {
+    "superlight": "org.gnome.SystemMonitor",
+    "clockenstein-clocks": "org.gnome.clocks",
+    "clockenstein-calendar": "org.gnome.Calendar",
+    "xepub": "com.github.johnfactotum.Foliate",
+    "unfold": "org.gnome.FileRoller",
+    "mintsysadm-users": "system-users",
+    "mintsysadm-settings-user": "preferences-desktop-user",
+}
+
 
 def materialize(theme, rel):
     """Makes theme/rel a real folder, so nothing is written through a link into another theme.
@@ -84,6 +95,15 @@ def nemo_blue(svg):
     return gruvbox.recolor(svg)
 
 
+def velocitty(dark_src):
+    """Mint's terminal: the theme's terminal icon with a blue prompt."""
+    svg = gruvbox.recolor(gruvbox.read(dark_src.root, "apps/scalable/terminal.svg"))
+    prompt = 'fill="#ECEFF4" stroke-width="3.78"'
+    if prompt not in svg:
+        raise ValueError("terminal.svg changed upstream: prompt not found")
+    return svg.replace(prompt, 'fill="#88C0D0" stroke-width="3.78"')
+
+
 def color_icons(base, dark_src):
     """Colored drawings: one in 48x48, the other sizes link to it."""
     done = {}
@@ -96,6 +116,14 @@ def color_icons(base, dark_src):
     nemo = nemo_blue(gruvbox.read(dark_src.root, "apps/scalable/file-manager-alt4.svg"))
     for name in NEMO:
         put(os.path.join(apps, name + ".svg"), nemo)
+        done["apps"].add(name + ".svg")
+
+    put(os.path.join(apps, "velocitty.svg"), velocitty(dark_src))
+    done["apps"].add("velocitty.svg")
+    for name, target in MINT_APPS.items():
+        if not os.path.exists(os.path.join(apps, target + ".svg")):
+            raise ValueError(f"no icon named {target} for {name}")
+        put(os.path.join(apps, name + ".svg"), link=target + ".svg")
         done["apps"].add(name + ".svg")
 
     # Gruvbox folder colors (folder-blue, folder-red...) become the Agata folder
