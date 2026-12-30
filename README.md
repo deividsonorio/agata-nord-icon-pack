@@ -31,8 +31,6 @@ Then pick the theme in your system settings. On Cinnamon you can also run:
 gsettings set org.cinnamon.desktop.interface icon-theme Agata-Nord-Dark
 ```
 
-Only tested on Cinnamon.
-
 ## Build from source
 
 This repository does not store the generated icons, only the scripts that create them.
